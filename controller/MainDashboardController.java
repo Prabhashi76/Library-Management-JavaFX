@@ -95,7 +95,7 @@ public class MainDashboardController {
         try {
             var resource = getClass().getResource(fxmlPath);
             if (resource == null) {
-                Label placeholder = new Label(title + " screen එක තාම හදලා නැහැ (" + fxmlPath + ")");
+                Label placeholder = new Label(title + " No screen (" + fxmlPath + ")");
                 contentArea.getChildren().setAll(placeholder);
                 return;
             }
@@ -103,16 +103,22 @@ public class MainDashboardController {
             contentArea.getChildren().setAll(view);
         } catch (IOException e) {
             e.printStackTrace();
-            contentArea.getChildren().setAll(new Label("View load කරන්න බැරි වුණා: " + e.getMessage()));
+            contentArea.getChildren().setAll(new Label("View load can't. " + e.getMessage()));
         }
     }
+    @FXML
+    private void openBorrowingHistory() {
+        loadView("Borrowing History", "/org/example/librarymanagmentui/view/borrowing-history-view.fxml");
+    }
+
+
 
     @FXML
     private void handleLogout() {
         try {
             var loginUrl = getClass().getResource("/org/example/librarymanagmentui/view/login.fxml");
             if (loginUrl == null) {
-                System.err.println("login.fxml හමු වුණේ නැහැ.");
+                System.err.println("login.fxml Not find .");
                 return;
             }
             FXMLLoader loader = new FXMLLoader(loginUrl);
