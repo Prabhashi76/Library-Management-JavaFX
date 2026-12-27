@@ -65,13 +65,17 @@ public class MainDashboardController {
         loadView("Manage Books", "/org/example/librarymanagmentui/view/books-manage-view.fxml");
     }
 
-
-
-
     @FXML
     private void openMembers() {
         loadView("Members Management", "/org/example/librarymanagmentui/view/members-view.fxml");
     }
+
+    @FXML
+    private void openManageMembers() {
+        loadView("Manage Members", "/org/example/librarymanagmentui/view/members-manage-view.fxml");
+    }
+
+
 
     @FXML
     private void openTransactions() {
