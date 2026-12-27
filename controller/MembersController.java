@@ -52,13 +52,13 @@ public class MembersController {
 
         if (memberId.isEmpty() || fullName.isEmpty() || email.isEmpty() || phone.isEmpty() || type == null) {
             lblStatus.setStyle("-fx-text-fill: #dc2626;");
-            lblStatus.setText("සියලුම fields පුරවන්න.");
+            lblStatus.setText("Fill all fields");
             return;
         }
 
         members.add(new Member(memberId, fullName, email, phone, type));
         lblStatus.setStyle("-fx-text-fill: #15803d;");
-        lblStatus.setText("Member එක සාර්ථකව add වුණා.");
+        lblStatus.setText("Successfully add member");
         handleClear();
     }
 
