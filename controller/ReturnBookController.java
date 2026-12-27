@@ -49,7 +49,6 @@ public class ReturnBookController {
         colDueDate.setCellValueFactory(new PropertyValueFactory<>("dueDate"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        // Demo active issues (shared list / DB connect කරනකම් test කරන්න)
         LocalDate today = LocalDate.now();
         issuedRecords.addAll(
                 new IssueRecord("ISS-001", "M001", "978-0132350884", today.minusDays(20), today.minusDays(6), "Issued"),
@@ -105,12 +104,12 @@ public class ReturnBookController {
         String condition = cmbCondition.getValue();
 
         if (issueId.isEmpty() || returnDate == null || condition == null) {
-            setError("Issue ID, Return Date සහ Condition පුරවන්න.");
+            setError("Issue ID, Return Date and  Condition fill.");
             return;
         }
 
         if (target == null) {
-            setError("Active issued list එකේ \"" + issueId + "\" හමු වුණේ නැහැ.");
+            setError("Active issued list  \"" + issueId + "\" didn;t find");
             return;
         }
 
@@ -121,7 +120,7 @@ public class ReturnBookController {
                 throw new NumberFormatException();
             }
         } catch (NumberFormatException e) {
-            setError("Fine සඳහා valid amount එකක් දාන්න.");
+            setError("Give the fine and valid amount .");
             return;
         }
 
