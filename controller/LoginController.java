@@ -29,11 +29,11 @@ public class LoginController {
         String password = txtPassword.getText() == null ? "" : txtPassword.getText();
 
         if (username.isEmpty() || password.isEmpty()) {
-            lblError.setText("Username සහ Password දෙකම ඇතුළත් කරන්න.");
+            lblError.setText("Enter Username and Password .");
             return;
         }
 
-        // Demo credentials check (අවශ්‍ය නම් DB/auth logic එක මෙතනට දාන්න)
+        
         if ("admin".equals(username) && "1234".equals(password)) {
             lblError.setText("");
 
@@ -47,7 +47,7 @@ public class LoginController {
                 openMainDashboard(username);
             }
         } else {
-            lblError.setText("Username හෝ Password වැරදියි.");
+            lblError.setText("Username or Password wrong.");
         }
     }
 
@@ -62,7 +62,7 @@ public class LoginController {
         try {
             var fxmlUrl = getClass().getResource("/org/example/librarymanagmentui/view/MainDashboard.fxml");
             if (fxmlUrl == null) {
-                showAlert(Alert.AlertType.ERROR, "File Not Found", "MainDashboard.fxml හමු වුණේ නැහැ.");
+                showAlert(Alert.AlertType.ERROR, "File Not Found", "MainDashboard.fxml didn't find");
                 return;
             }
 
@@ -81,7 +81,7 @@ public class LoginController {
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
-            showAlert(Alert.AlertType.ERROR, "Navigation Error", "MainDashboard.fxml load කරන්න බැරි වුණා.");
+            showAlert(Alert.AlertType.ERROR, "Navigation Error", "MainDashboard.fxml can't load.");
         }
     }
 
