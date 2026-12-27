@@ -79,7 +79,10 @@ public class MainDashboardController {
     private void openIssueBook() {
         loadView("Issue Book", "/org/example/librarymanagmentui/view/issue-book-view.fxml");
     }
-
+    @FXML
+    private void openReturnBook() {
+        loadView("Return Book", "/org/example/librarymanagmentui/view/return-book-view.fxml");
+    }
 
 
     @FXML
