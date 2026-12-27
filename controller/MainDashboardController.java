@@ -75,6 +75,11 @@ public class MainDashboardController {
         loadView("Manage Members", "/org/example/librarymanagmentui/view/members-manage-view.fxml");
     }
 
+    @FXML
+    private void openIssueBook() {
+        loadView("Issue Book", "/org/example/librarymanagmentui/view/issue-book-view.fxml");
+    }
+
 
 
     @FXML
