@@ -56,7 +56,6 @@ public class ManageBooksController {
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colCopies.setCellValueFactory(new PropertyValueFactory<>("copies"));
 
-        // Demo data (DB/shared list connect කරනකම් test කරන්න)
         masterBooks.addAll(
                 new Book("Clean Code", "Robert C. Martin", "978-0132350884", "Programming", 5),
                 new Book("Discrete Mathematics", "Kenneth Rosen", "978-0073383095", "Mathematics", 3),
@@ -109,7 +108,7 @@ public class ManageBooksController {
         int selectedIndex = tblBooks.getSelectionModel().getSelectedIndex();
         Book selected = tblBooks.getSelectionModel().getSelectedItem();
         if (selected == null || selectedIndex < 0) {
-            setError("Update කරන්න book එකක් select කරන්න.");
+            setError("Select the book for update.");
             return;
         }
 
@@ -120,7 +119,7 @@ public class ManageBooksController {
         String copiesText = txtEditCopies.getText().trim();
 
         if (title.isEmpty() || author.isEmpty() || isbn.isEmpty() || category == null || copiesText.isEmpty()) {
-            setError("සියලුම fields පුරවන්න.");
+            setError("Fill all fields.");
             return;
         }
 
@@ -131,7 +130,7 @@ public class ManageBooksController {
                 throw new NumberFormatException();
             }
         } catch (NumberFormatException e) {
-            setError("Copies සඳහා 0 හෝ ඊට වැඩි සංඛ්‍යාවක් දාන්න.");
+            setError(" get Copies .");
             return;
         }
 
@@ -140,7 +139,7 @@ public class ManageBooksController {
             masterBooks.set(masterIndex, new Book(title, author, isbn, category, copies));
             tblBooks.getSelectionModel().select(masterIndex);
             lblStatus.setStyle("-fx-text-fill: #15803d;");
-            lblStatus.setText("Book එක update වුණා.");
+            lblStatus.setText("Book updated.");
         }
     }
 
@@ -148,21 +147,21 @@ public class ManageBooksController {
     private void handleDeleteBook() {
         Book selected = tblBooks.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            setError("Delete කරන්න book එකක් select කරන්න.");
+            setError("Select the book for delete..");
             return;
         }
 
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Confirm Delete");
         confirm.setHeaderText(null);
-        confirm.setContentText("\"" + selected.getTitle() + "\" delete කරන්නද?");
+        confirm.setContentText("\"" + selected.getTitle() + "\"  Did it delete?");
         Optional<ButtonType> result = confirm.showAndWait();
 
         if (result.isPresent() && result.get() == ButtonType.OK) {
             masterBooks.remove(selected);
             handleClearSelection();
             lblStatus.setStyle("-fx-text-fill: #15803d;");
-            lblStatus.setText("Book එක delete වුණා.");
+            lblStatus.setText("Book deleted.");
         }
     }
 
