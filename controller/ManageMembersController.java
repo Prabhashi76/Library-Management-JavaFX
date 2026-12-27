@@ -54,7 +54,6 @@ public class ManageMembersController {
         colPhone.setCellValueFactory(new PropertyValueFactory<>("phone"));
         colMembershipType.setCellValueFactory(new PropertyValueFactory<>("membershipType"));
 
-        // Demo data (DB/shared list connect කරනකම් test කරන්න)
         masterMembers.addAll(
                 new Member("M001", "Kasun Perera", "kasun@example.com", "0771234567", "Student"),
                 new Member("M002", "Nimali Silva", "nimali@example.com", "0712345678", "Faculty"),
@@ -107,7 +106,7 @@ public class ManageMembersController {
     private void handleUpdateMember() {
         Member selected = tblMembers.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            setError("Update කරන්න member කෙනෙක් select කරන්න.");
+            setError("Select the member for update.");
             return;
         }
 
@@ -118,7 +117,7 @@ public class ManageMembersController {
         String type = cmbEditType.getValue();
 
         if (memberId.isEmpty() || fullName.isEmpty() || email.isEmpty() || phone.isEmpty() || type == null) {
-            setError("සියලුම fields පුරවන්න.");
+            setError(Fill all fields.");
             return;
         }
 
@@ -127,7 +126,7 @@ public class ManageMembersController {
             masterMembers.set(masterIndex, new Member(memberId, fullName, email, phone, type));
             tblMembers.getSelectionModel().select(masterIndex);
             lblStatus.setStyle("-fx-text-fill: #15803d;");
-            lblStatus.setText("Member update වුණා.");
+            lblStatus.setText("Member updated");
         }
     }
 
@@ -135,7 +134,7 @@ public class ManageMembersController {
     private void handleDeleteMember() {
         Member selected = tblMembers.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            setError("Delete කරන්න member කෙනෙක් select කරන්න.");
+            setError("Select the member for delete.");
             return;
         }
 
@@ -149,7 +148,7 @@ public class ManageMembersController {
             masterMembers.remove(selected);
             handleClearSelection();
             lblStatus.setStyle("-fx-text-fill: #15803d;");
-            lblStatus.setText("Member delete වුණා.");
+            lblStatus.setText("Member deleted.");
         }
     }
 
