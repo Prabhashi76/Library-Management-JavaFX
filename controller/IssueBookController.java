@@ -56,12 +56,12 @@ public class IssueBookController {
         LocalDate dueDate = dpDueDate.getValue();
 
         if (memberId.isEmpty() || isbn.isEmpty() || issueDate == null || dueDate == null) {
-            setError("සියලුම fields පුරවන්න.");
+            setError("Fill all fields .");
             return;
         }
 
         if (dueDate.isBefore(issueDate)) {
-            setError("Due Date එක Issue Date එකට කලින් වෙන්න බැහැ.");
+            setError(" Can't be Due Date before  Issue Date.");
             return;
         }
 
@@ -69,7 +69,7 @@ public class IssueBookController {
         records.add(new IssueRecord(issueId, memberId, isbn, issueDate, dueDate, "Issued"));
 
         lblStatus.setStyle("-fx-text-fill: #15803d;");
-        lblStatus.setText("Book එක issue වුණා (" + issueId + ").");
+        lblStatus.setText("Book Issued (" + issueId + ").");
         handleClear();
     }
 
