@@ -72,7 +72,6 @@ public class BorrowingHistoryController {
             }
         });
 
-        // Demo history records (DB/shared service connect කරනකම් test කරන්න)
         LocalDate today = LocalDate.now();
         masterList.addAll(
                 new BorrowingHistoryRecord("M001", "Clean Code", today.minusDays(20), today.minusDays(6), null, "Overdue"),
