@@ -61,6 +61,14 @@ public class MainDashboardController {
     }
 
     @FXML
+    private void openManageBooks() {
+        loadView("Manage Books", "/org/example/librarymanagmentui/view/books-manage-view.fxml");
+    }
+
+
+
+
+    @FXML
     private void openMembers() {
         loadView("Members Management", "/org/example/librarymanagmentui/view/members-view.fxml");
     }
@@ -86,7 +94,6 @@ public class MainDashboardController {
             contentArea.getChildren().setAll(new Label("View load කරන්න බැරි වුණා: " + e.getMessage()));
         }
     }
-
 
     @FXML
     private void handleLogout() {
